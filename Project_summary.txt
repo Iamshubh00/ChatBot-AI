@@ -1,0 +1,54 @@
+# SVECW AI Assistant: Project Summary & Setup Guide
+
+## What We Built
+In this project, we transformed a basic Python command-line script into a fully-fledged, modern web application powered by FastAPI and Google's Gemini AI. 
+
+Backend Engineering:
+* FastAPI Server: We built a lightning-fast, asynchronous Python backend to handle user requests.
+* Targeted Web Scraping: We integrated BeautifulSoup to extract the text content exclusively from the SVECW college website.
+* Smart Caching: We utilized Python's @lru_cache to ensure the website is only scraped once, drastically reducing server load and making AI response times incredibly fast.
+* Gemini API Integration: We securely connected the backend to Google's gemini-2.5-flash model, passing the scraped website data as context so the AI acts as an expert on the college.
+
+Frontend UI/UX Design:
+* Modern App Layout: We created a responsive, full-screen chat interface using HTML, CSS, and JavaScript.
+* Markdown Parsing: Integrated marked.js so the AI's responses are beautifully formatted with bold text, headings, and bullet points.
+* Interactive Elements: Added "Quick Access" suggestion chips (Admissions, Courses, etc.), dynamic typing indicators, and a functional "New Chat" button to reset the conversation.
+* Theming & Accessibility: Implemented a sleek Dark/Light mode toggle and a mobile-friendly hamburger navigation menu.
+
+
+## Local Setup & Installation (Windows)
+
+To run this project on your own Windows machine, follow these steps to isolate your dependencies and start the server securely.
+
+Step 1: Create a Virtual Environment
+Open your terminal (Command Prompt or PowerShell), navigate to your project folder, and run this command to create an isolated environment named `venv`:
+> python -m venv my-venv
+
+Step 2: Activate the Virtual Environment
+You must activate the environment before installing anything. 
+* Command Prompt: my-venv\Scripts\activate.bat
+* PowerShell: .\my-venv\Scripts\Activate.ps1
+(You will know it worked if you see `(my-venv)` appear at the start of your terminal line).
+
+Step 3: Install Required Libraries
+With your environment activated, install all the necessary Python packages in one go:
+> pip install fastapi uvicorn jinja2 pydantic requests beautifulsoup4 google-genai
+(Alternatively, if you saved these to a file, run `pip install -r requirements.txt`)
+
+Step 4: Add Your API Key and Run
+1. Open `app.py` and replace "YOUR_API_KEY_HERE" with your actual Gemini API key.
+2. Start the server by running:
+>  uvicorn app:app --reload
+3. Open your browser and go to http://127.0.0.1:8000 to see your chatbot in action!
+
+
+## Future Upgrade: Connecting a Database to Store History
+
+Right now, your chatbot has "amnesia" if you refresh the page, the chat disappears. To save user history, you need to connect your FastAPI backend to a database. 
+
+Here is the step-by-step concept of how we will implement this in the future:
+
+1. Choose Your Tools: For a Python web app, the industry standard is to use SQLAlchemy (an Object Relational Mapper) and SQLite (a lightweight file-based database perfect for getting started). 
+2. Create Your Database Tables: We will define a Python class that dictates what a "Message" looks like (saving the session ID, sender, text, and timestamp).
+3. Update the /ask Route: We will change the logic to: Receive Question -> Save to DB -> Fetch Past History -> Ask Gemini -> Save Answer to DB -> Return to User.
+4. Session Tracking: The frontend will generate a unique "Session ID" when a user opens the page, ensuring their chat history doesn't get mixed up with someone else's.

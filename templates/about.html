@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About - SVECW Assistant</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <style>
+    :root {
+      --bg-color: #f8f9fa; --nav-bg: linear-gradient(135deg, #ff2f00, #ff441a);
+      --text-primary: #333; --text-secondary: #666; --content-bg: #ffffff;
+      --accent: #ff2f00; --border-color: #eaeaea;
+    }
+    body.dark-mode {
+      --bg-color: #121212; --nav-bg: linear-gradient(135deg, #0d1117, #161b22);
+      --text-primary: #e0e0e0; --text-secondary: #aaa; --content-bg: #1e1e1e;
+      --accent: #4fc3f7; --border-color: #444;
+    }
+    body, html { margin: 0; padding: 0; height: 100%; font-family: 'Segoe UI', Tahoma, sans-serif; background-color: var(--bg-color); color: var(--text-primary); transition: background-color 0.3s, color 0.3s; }
+
+    nav { background: var(--nav-bg); color: white; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 12px rgba(0,0,0,0.15); position: sticky; top: 0; z-index: 100; }
+    nav .logo { font-size: 1.3rem; font-weight: 700; display: flex; align-items: center; gap: 10px; text-decoration: none; color: white;}
+    nav ul { list-style: none; display: flex; gap: 20px; margin: 0; padding: 0; align-items: center; transition: all 0.3s ease; }
+    nav a { color: white; text-decoration: none; font-weight: 500; font-size: 0.95rem; position: relative; padding-bottom: 5px; opacity: 0.9; }
+    nav a::after { content: ''; position: absolute; width: 0; height: 2px; bottom: 0; left: 0; background-color: #64b5f6; transition: width 0.3s ease; }
+    nav a:hover::after, nav a.active::after { width: 100%; }
+    nav a:hover, nav a.active { opacity: 1; }
+    .icon-btn { background: transparent; border: none; color: white; font-size: 1.2rem; cursor: pointer; transition: transform 0.2s; }
+    
+    main { max-width: 800px; margin: 40px auto; padding: 20px; flex-grow: 1; }
+    .content-card { background: var(--content-bg); padding: 40px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); border: 1px solid var(--border-color); }
+    h1 { color: var(--accent); margin-top: 0; font-size: 2rem; display: flex; align-items: center; gap: 10px;}
+    p { line-height: 1.8; color: var(--text-secondary); font-size: 1.1rem; margin-bottom: 20px;}
+    .feature-list { list-style: none; padding: 0; margin-top: 30px; }
+    .feature-list li { margin-bottom: 15px; display: flex; align-items: center; gap: 10px; font-size: 1.1rem; }
+    .feature-list i { color: var(--accent); font-size: 1.2rem; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="/" class="logo"><i class="fas fa-graduation-cap"></i> SVECW Assistant</a>
+    <ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="/about" class="active">About SVECW</a></li>
+      <li><button class="icon-btn" onclick="toggleDarkMode()" title="Toggle Dark Mode"><i class="fas fa-moon" id="theme-icon"></i></button></li>
+    </ul>
+  </nav>
+
+  <main>
+    <div class="content-card">
+      <h1><i class="fas fa-info-circle"></i> About This Assistant</h1>
+      <p>Welcome to the unofficial Shri Vishnu Engineering College for Women (SVECW) Virtual Assistant. This tool was designed to help students, parents, and faculty quickly find the information they need without having to manually search through pages of data.</p>
+      <p>Powered by advanced AI technology (Google Gemini), this chatbot reads and understands the official college website in real-time to provide you with accurate, up-to-date answers regarding admissions, courses, placements, and campus life.</p>
+      
+      <ul class="feature-list">
+        <li><i class="fas fa-bolt"></i> Instant answers to your college-related questions</li>
+        <li><i class="fas fa-sync"></i> Always up-to-date with the latest website information</li>
+        <li><i class="fas fa-mobile-alt"></i> Mobile-friendly and easy to use on the go</li>
+      </ul>
+    </div>
+  </main>
+
+  <script>
+    function toggleDarkMode() {
+      document.body.classList.toggle('dark-mode');
+      const icon = document.getElementById('theme-icon');
+      if (document.body.classList.contains('dark-mode')) {
+        icon.classList.replace('fa-moon', 'fa-sun');
+      } else {
+        icon.classList.replace('fa-sun', 'fa-moon');
+      }
+    }
+  </script>
+</body>
+</html>
